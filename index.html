@@ -6,7 +6,7 @@
   <meta name="theme-color" content="#08080a" />
   <meta name="description" content="Linh Kiện Táo Zin - Thiết bị sửa chữa kỹ thuật mobile, màn hình, pin, cáp sạc và dụng cụ sửa chữa chính hãng." />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.tailwindcss.com https://unpkg.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: https:; media-src 'self' https: data: blob:; frame-src https://www.youtube.com https://www.youtube-nocookie.com https://drive.google.com https://www.tiktok.com https://www.facebook.com; connect-src 'self' https://script.google.com https://script.googleusercontent.com; base-uri 'self'; form-action 'self';" />
   <title>Linh Kiện Táo Zin - Tools Mobile Repair</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2308080a'/%3E%3Crect x='3' y='3' width='58' height='58' rx='11' fill='none' stroke='%23d4af37' stroke-width='3'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Georgia,serif' font-weight='700' font-size='26' fill='%23f3e5ab'%3ETZ%3C/text%3E%3C/svg%3E" />
   <script src="https://cdn.tailwindcss.com"></script>
@@ -47,6 +47,40 @@
       transition: all 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .product-card:hover { transform: translateY(-4px); border-color: rgba(212, 175, 55, 0.65); box-shadow: 0 20px 36px -6px rgba(212, 175, 55, 0.38); }
+    .variant-chip {
+      min-width: 3.4rem;
+      padding: 0.55rem 0.95rem;
+      border-radius: 0.75rem;
+      border: 1.5px solid rgba(212, 175, 55, 0.28);
+      background: #121216;
+      color: #e5e7eb;
+      font-size: 0.8125rem;
+      font-weight: 600;
+      text-align: center;
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .variant-chip:hover {
+      border-color: rgba(212, 175, 55, 0.7);
+      color: #f3e5ab;
+      background: #19160e;
+    }
+    .variant-chip.active {
+      border-color: #f3e5ab;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.3) 0%, rgba(170, 119, 28, 0.2) 100%);
+      color: #ffffff;
+      box-shadow: 0 0 0 1px rgba(243, 229, 171, 0.55), 0 0 16px rgba(212, 175, 55, 0.45);
+    }
+    .gallery-thumb {
+      border: 1.5px solid rgba(212, 175, 55, 0.22);
+      transition: all 0.2s ease;
+      cursor: pointer;
+    }
+    .gallery-thumb:hover { border-color: rgba(212, 175, 55, 0.65); }
+    .gallery-thumb.active {
+      border-color: #f3e5ab;
+      box-shadow: 0 0 10px rgba(212, 175, 55, 0.45);
+    }
     .skeleton-shimmer {
       background: linear-gradient(90deg, #141418 25%, #1e1d18 50%, #141418 75%);
       background-size: 200% 100%;
@@ -260,6 +294,7 @@
       <button type="button" onclick="switchAdminTab('products')" id="tabBtn-products" class="admin-tab-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap gold-btn">Sản Phẩm</button>
       <button type="button" onclick="switchAdminTab('categories')" id="tabBtn-categories" class="admin-tab-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap bg-[#151519] text-gray-300 border border-[#d4af37]/25">Danh Mục</button>
       <button type="button" onclick="switchAdminTab('orders')" id="tabBtn-orders" class="admin-tab-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap bg-[#151519] text-gray-300 border border-[#d4af37]/25">Đơn Hàng (<span id="orderCountBadge">0</span>)</button>
+      <button type="button" onclick="switchAdminTab('sync')" id="tabBtn-sync" class="admin-tab-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap bg-[#151519] text-gray-300 border border-[#d4af37]/25">Đồng Bộ Shopee / TikTok</button>
       <button type="button" onclick="switchAdminTab('appearance')" id="tabBtn-appearance" class="admin-tab-btn px-3 sm:px-4 py-1.5 sm:py-2 rounded-lg text-[11px] sm:text-xs font-bold uppercase tracking-wider whitespace-nowrap bg-[#151519] text-gray-300 border border-[#d4af37]/25">Giao Diện & Banner</button>
     </div>
 
@@ -283,19 +318,52 @@
             <div id="productAttributesList" class="space-y-2"></div>
           </div>
           <div><label class="block text-[11px] sm:text-xs text-gray-400 mb-1">Giá bán (VNĐ) *</label><input id="prodPrice" type="number" required min="0" class="w-full bg-[#09090b] border border-gray-700 focus:border-[#d4af37] rounded-lg px-3 py-2 text-xs sm:text-sm text-white outline-none" /></div>
-          <div>
-            <label class="block text-[11px] sm:text-xs text-gray-400 mb-1">Hình ảnh sản phẩm *</label>
-            <div class="flex gap-2">
-              <input id="prodImage" type="text" required placeholder="Dán link ảnh hoặc tải lên..." oninput="updatePreviewImg('prodImage', 'prodImgPreview')" class="flex-1 min-w-0 bg-[#09090b] border border-gray-700 focus:border-[#d4af37] rounded-lg px-3 py-2 text-xs sm:text-sm text-white outline-none" />
-              <label class="px-3 py-2 bg-[#1b1910] border border-[#d4af37]/60 hover:bg-[#d4af37] hover:text-black text-[#f3e5ab] rounded-lg text-[11px] sm:text-xs font-semibold cursor-pointer flex items-center gap-1 shrink-0 transition">
-                <i data-lucide="upload" class="w-3.5 h-3.5 sm:w-4 sm:h-4"></i> Tải lên
-                <input type="file" accept="image/*" class="hidden" onchange="uploadImageFile(this, 'prodImage', 'prodImgPreview')" />
+          <div><label class="block text-[11px] sm:text-xs text-gray-400 mb-1">Số lượng tồn kho</label><input id="prodStock" type="number" value="10" min="0" class="w-full bg-[#09090b] border border-gray-700 focus:border-[#d4af37] rounded-lg px-3 py-2 text-xs sm:text-sm text-white outline-none" /></div>
+          <div><label class="block text-[11px] sm:text-xs text-gray-400 mb-1">Link sản phẩm Shopee / TikTok (tùy chọn)</label><input id="prodExternalUrl" type="text" placeholder="Dán link sản phẩm trên sàn..." class="w-full bg-[#09090b] border border-gray-700 focus:border-[#d4af37] rounded-lg px-3 py-2 text-xs sm:text-sm text-white outline-none" /></div>
+
+          <!-- GALLERY TỐI ĐA 5 ẢNH LƯU GOOGLE DRIVE -->
+          <div class="md:col-span-2 lg:col-span-3 rounded-xl border border-[#d4af37]/25 bg-[#09090b] p-3 sm:p-4 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-[#f3e5ab]">Album ảnh sản phẩm (tối đa 5 ảnh · tỷ lệ 1:1)</p>
+                <p class="text-[10px] sm:text-xs text-gray-400 mt-0.5">Ảnh tải lên sẽ tự lưu vào Google Drive (thư mục <span class="text-[#d4af37]">LINH_KIEN_TAO_ZIN_MEDIA/images</span>) để dùng chung cho các web khác.</p>
+              </div>
+              <label class="px-3.5 py-2 bg-[#1b1910] border border-[#d4af37]/60 hover:bg-[#d4af37] hover:text-black text-[#f3e5ab] rounded-lg text-[11px] sm:text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 shrink-0 transition">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i> Tải ảnh lên Drive
+                <input id="prodImagesFileInput" type="file" accept="image/jpeg,image/png,image/webp,image/gif" multiple class="hidden" onchange="handleUploadProductImages(this)" />
               </label>
             </div>
-            <img id="prodImgPreview" src="" alt="Xem trước ảnh sản phẩm" class="mt-2 w-16 h-16 object-cover rounded-lg border border-[#d4af37]/30 hidden" />
+            <div class="flex gap-2">
+              <input id="prodImageUrlAdd" type="text" placeholder="Hoặc dán link ảnh (https://...) rồi bấm Thêm link" class="flex-1 min-w-0 bg-[#111115] border border-gray-700 focus:border-[#d4af37] rounded-lg px-3 py-2 text-xs text-white outline-none" />
+              <button type="button" onclick="addProductImageUrl()" class="px-3.5 py-2 rounded-lg border border-[#d4af37]/50 hover:bg-[#d4af37] hover:text-black text-[#f3e5ab] text-xs font-semibold shrink-0 transition">+ Thêm link</button>
+            </div>
+            <p id="prodDriveProgress" class="hidden text-[11px] text-[#f3e5ab] font-medium"></p>
+            <div id="prodImagesEditor" class="grid grid-cols-3 sm:grid-cols-5 gap-2.5"></div>
           </div>
-          <div><label class="block text-[11px] sm:text-xs text-gray-400 mb-1">Số lượng tồn kho</label><input id="prodStock" type="number" value="10" min="0" class="w-full bg-[#09090b] border border-gray-700 focus:border-[#d4af37] rounded-lg px-3 py-2 text-xs sm:text-sm text-white outline-none" /></div>
-          <div class="md:col-span-2 lg:col-span-3"><label class="block text-[11px] sm:text-xs text-gray-400 mb-1">Mô tả chi tiết</label><input id="prodDesc" type="text" class="w-full bg-[#09090b] border border-gray-700 focus:border-[#d4af37] rounded-lg px-3 py-2 text-xs sm:text-sm text-white outline-none" /></div>
+
+          <!-- 1 VIDEO (TẢI LÊN DRIVE HOẶC DÁN LINK SÀN KHÁC) -->
+          <div class="md:col-span-2 lg:col-span-3 rounded-xl border border-[#d4af37]/25 bg-[#09090b] p-3 sm:p-4 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p class="text-xs sm:text-sm font-bold text-[#f3e5ab]">Video sản phẩm (tối đa 1 video)</p>
+                <p class="text-[10px] sm:text-xs text-gray-400 mt-0.5">Tải MP4/WebM/MOV (≤ 20MB) lên Google Drive hoặc dán link video YouTube, TikTok, Google Drive, Shopee, Facebook.</p>
+              </div>
+              <label class="px-3.5 py-2 bg-[#1b1910] border border-[#d4af37]/60 hover:bg-[#d4af37] hover:text-black text-[#f3e5ab] rounded-lg text-[11px] sm:text-xs font-bold cursor-pointer inline-flex items-center gap-1.5 shrink-0 transition">
+                <i data-lucide="video" class="w-3.5 h-3.5"></i> Tải video lên Drive
+                <input id="prodVideoFileInput" type="file" accept="video/mp4,video/webm,video/quicktime" class="hidden" onchange="handleUploadProductVideo(this)" />
+              </label>
+            </div>
+            <div class="flex flex-col sm:flex-row gap-2">
+              <input id="prodVideoUrl" type="text" placeholder="Dán link video YouTube, TikTok, Google Drive, MP4, Shopee..." oninput="updateProdVideoStatus()" class="flex-1 min-w-0 bg-[#111115] border border-gray-700 focus:border-[#d4af37] rounded-lg px-3 py-2 text-xs text-white outline-none" />
+              <div class="flex gap-2 shrink-0">
+                <button type="button" onclick="testProdVideoUrl()" class="px-3 py-2 rounded-lg border border-[#d4af37]/60 bg-[#1a160c] hover:bg-[#d4af37] hover:text-black text-[#f3e5ab] text-xs font-semibold inline-flex items-center gap-1 transition"><i data-lucide="external-link" class="w-3.5 h-3.5"></i> Mở thử</button>
+                <button type="button" onclick="clearProdVideoUrl()" class="px-3 py-2 rounded-lg bg-red-500/15 border border-red-500/30 hover:bg-red-500/30 text-red-300 text-xs font-semibold">Xóa</button>
+              </div>
+            </div>
+            <p id="prodVideoStatus" class="text-[10.5px] text-gray-500">Chưa gắn video cho sản phẩm này.</p>
+          </div>
+
+          <div class="md:col-span-2 lg:col-span-3"><label class="block text-[11px] sm:text-xs text-gray-400 mb-1">Mô tả chi tiết</label><textarea id="prodDesc" rows="2" class="w-full bg-[#09090b] border border-gray-700 focus:border-[#d4af37] rounded-lg px-3 py-2 text-xs sm:text-sm text-white outline-none"></textarea></div>
           <div class="md:col-span-2 lg:col-span-3 flex items-center gap-2.5 pt-1">
             <button type="submit" class="gold-btn px-5 py-2 rounded-lg text-[11px] sm:text-xs uppercase">Lưu Sản Phẩm</button>
             <button type="button" onclick="resetProductForm()" class="px-3.5 py-2 rounded-lg border border-gray-600 hover:border-gray-400 text-[11px] sm:text-xs text-gray-300">Làm Mới Form</button>
@@ -333,6 +401,63 @@
           </thead>
           <tbody id="adminOrderTable" class="divide-y divide-gray-800"></tbody>
         </table>
+      </div>
+    </section>
+
+    <!-- TAB ĐỒNG BỘ SHOPEE / TIKTOK -->
+    <section id="adminTab-sync" class="admin-tab-panel hidden space-y-5">
+      <div class="bg-[#111115] border border-[#d4af37]/30 rounded-xl p-4 sm:p-5 space-y-4">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div>
+            <h3 class="font-bold text-xs sm:text-sm text-[#f3e5ab] uppercase tracking-wider">Lựa Chọn & Đồng Bộ Sản Phẩm Từ Shopee / TikTok Shop</h3>
+            <p class="text-[11px] sm:text-xs text-gray-400 mt-1 max-w-3xl leading-relaxed">
+              Do Shopee và TikTok chặn tự động đọc dữ liệu bằng link shop (CAPTCHA/chống bot), cách <strong class="text-[#f3e5ab]">an toàn & miễn phí 100%</strong> là xuất file <code class="text-[#d4af37]">CSV / TSV</code> từ Kênh Người Bán (hoặc sao chép bảng từ Excel / Google Sheets theo file mẫu) rồi dán/tải lên bên dưới để tích chọn từng sản phẩm muốn đưa lên web.
+            </p>
+          </div>
+          <button type="button" onclick="downloadSyncSampleCsv()" class="px-3.5 py-2 rounded-lg border border-[#d4af37]/60 bg-[#1a160c] hover:bg-[#d4af37] hover:text-black text-[#f3e5ab] text-xs font-semibold inline-flex items-center gap-1.5 shrink-0 transition">
+            <i data-lucide="download" class="w-3.5 h-3.5"></i> Tải file mẫu CSV
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          <label class="rounded-xl border border-dashed border-[#d4af37]/45 bg-[#09090b] hover:border-[#d4af37] p-4 flex flex-col items-center justify-center text-center cursor-pointer transition">
+            <i data-lucide="file-spreadsheet" class="w-7 h-7 text-[#d4af37] mb-1.5"></i>
+            <span class="text-xs sm:text-sm font-bold text-[#f3e5ab]">Tải lên file CSV / TSV từ Shopee / TikTok</span>
+            <span class="text-[10.5px] text-gray-400 mt-1">Hỗ trợ tự nhận diện tên, danh mục, giá, kho, ảnh (tối đa 5), video, phân loại, link sàn</span>
+            <input type="file" accept=".csv,.tsv,.txt,text/csv,text/tab-separated-values" class="hidden" onchange="handleSyncFileUpload(this)" />
+          </label>
+          <div class="space-y-2">
+            <textarea id="syncRawPaste" rows="4" placeholder="Hoặc dán trực tiếp bảng sản phẩm từ Excel / Google Sheets / CSV vào đây (có dòng tiêu đề cột)..." class="w-full h-[108px] bg-[#09090b] border border-gray-700 focus:border-[#d4af37] rounded-xl px-3 py-2 text-xs text-white outline-none"></textarea>
+            <button type="button" onclick="parseSyncTextarea()" class="w-full py-2 rounded-lg border border-[#d4af37]/60 bg-[#1a160c] hover:bg-[#d4af37] hover:text-black text-[#f3e5ab] text-xs font-bold uppercase tracking-wider transition">Đọc Dữ Liệu Dán</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="syncPreviewPanel" class="hidden bg-[#111115] border border-[#d4af37]/30 rounded-xl p-4 sm:p-5 space-y-3.5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2">
+            <button type="button" onclick="setSyncSelectAll(true)" class="px-3 py-1.5 rounded-lg border border-[#d4af37]/40 text-[#f3e5ab] text-xs font-semibold hover:bg-[#1d190f]">Chọn tất cả</button>
+            <button type="button" onclick="setSyncSelectAll(false)" class="px-3 py-1.5 rounded-lg border border-gray-700 text-gray-300 text-xs font-semibold hover:border-gray-500">Bỏ chọn</button>
+            <span id="syncSelectedCount" class="text-xs text-[#d4af37] font-semibold">Đã chọn: 0</span>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="syncModeSelect" class="bg-[#09090b] border border-[#d4af37]/40 rounded-lg px-2.5 py-1.5 text-xs text-white outline-none">
+              <option value="upsert">Cập nhật nếu trùng tên / Thêm mới</option>
+              <option value="add">Luôn thêm thành sản phẩm mới</option>
+            </select>
+            <button type="button" onclick="executeSyncImport()" class="gold-btn px-4 py-2 rounded-lg text-xs uppercase tracking-wider inline-flex items-center gap-1.5">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5"></i> Đồng Bộ Đã Chọn
+            </button>
+          </div>
+        </div>
+        <div class="overflow-x-auto border border-[#d4af37]/20 rounded-xl">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-[#181610] text-[#f3e5ab] text-[10px] uppercase border-b border-[#d4af37]/25">
+              <tr><th class="p-2.5 w-9">Chọn</th><th class="p-2.5">Ảnh</th><th class="p-2.5">Tên sản phẩm</th><th class="p-2.5">Danh mục</th><th class="p-2.5">Giá bán</th><th class="p-2.5">Kho</th><th class="p-2.5">Media / Sàn</th></tr>
+            </thead>
+            <tbody id="syncPreviewTable" class="divide-y divide-gray-800"></tbody>
+          </table>
+        </div>
       </div>
     </section>
 
@@ -424,25 +549,47 @@
     </div>
   </footer>
 
-  <!-- MODAL SẢN PHẨM -->
-  <div id="productModal" style="display:none;" class="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm items-center justify-center p-3 sm:p-4">
-    <div class="bg-[#111115] border border-[#d4af37]/50 rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl max-h-[92vh] overflow-y-auto">
-      <div class="flex justify-between items-center px-4 sm:px-5 py-3 border-b border-[#d4af37]/20 sticky top-0 bg-[#111115] z-10">
+  <!-- MODAL SẢN PHẨM (TỶ LỆ 1:1 + GALLERY 5 ẢNH / 1 VIDEO + NÚT CHỌN PHÂN LOẠI NỔI VIỀN VÀNG) -->
+  <div id="productModal" style="display:none;" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm items-center justify-center p-2.5 sm:p-4">
+    <div class="bg-[#0e0e12] border border-[#d4af37]/50 rounded-2xl max-w-4xl w-full overflow-hidden shadow-2xl max-h-[94vh] flex flex-col">
+      <div class="flex justify-between items-center px-4 sm:px-5 py-3 border-b border-[#d4af37]/25 bg-[#111115] shrink-0">
         <span id="modalProdCat" class="text-[10px] sm:text-xs uppercase tracking-widest text-[#d4af37] font-semibold truncate"></span>
-        <button type="button" onclick="closeProductModal()" aria-label="Đóng chi tiết sản phẩm" class="text-gray-400 hover:text-white"><i data-lucide="x" class="w-5 h-5"></i></button>
+        <button type="button" onclick="closeProductModal()" aria-label="Đóng chi tiết sản phẩm" class="text-gray-400 hover:text-white p-1"><i data-lucide="x" class="w-5 h-5"></i></button>
       </div>
-      <div class="p-4 sm:p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6 items-center">
-        <img id="modalProdImg" src="" alt="" class="w-full h-52 sm:h-64 object-cover rounded-xl border border-[#d4af37]/25 bg-[#09090b]" />
-        <div>
-          <h3 id="modalProdName" class="text-sm sm:text-lg font-bold text-white mb-1.5 sm:mb-2"></h3>
-          <p id="modalProdPrice" class="text-lg sm:text-2xl font-bold text-[#f3e5ab] mb-2 sm:mb-3"></p>
-          <p id="modalProdDesc" class="text-[11px] sm:text-xs text-gray-300 leading-relaxed mb-3 whitespace-pre-line"></p>
-          <p id="modalProdStock" class="text-[11px] sm:text-xs text-gray-400 mb-3"></p>
-          <div id="modalVariantSelectors" class="space-y-3 mb-4"></div>
-          <button id="modalAddCartBtn" type="button" class="w-full gold-btn py-2.5 sm:py-3 rounded-xl text-[11px] sm:text-xs uppercase tracking-widest flex items-center justify-center gap-2">
-            <i data-lucide="shopping-cart" class="w-4 h-4"></i> <span>Thêm Vào Giỏ Hàng</span>
-          </button>
+
+      <div class="flex-1 overflow-y-auto p-4 sm:p-5 grid grid-cols-1 md:grid-cols-2 gap-5 sm:gap-6 items-start">
+        <!-- CỘT ẢNH & VIDEO TỶ LỆ 1:1 -->
+        <div class="space-y-2.5">
+          <div class="relative aspect-square w-full rounded-xl overflow-hidden border border-[#d4af37]/30 bg-[#070709]">
+            <div id="modalMediaStage" class="w-full h-full flex items-center justify-center"></div>
+            <button id="modalMediaPrev" type="button" onclick="stepModalMedia(-1)" aria-label="Xem trước" class="hidden absolute left-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 border border-[#d4af37]/50 hover:bg-[#d4af37] hover:text-black text-[#f3e5ab] flex items-center justify-center transition z-10"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+            <button id="modalMediaNext" type="button" onclick="stepModalMedia(1)" aria-label="Xem tiếp" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/70 border border-[#d4af37]/50 hover:bg-[#d4af37] hover:text-black text-[#f3e5ab] flex items-center justify-center transition z-10"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+            <span id="modalMediaCounter" class="hidden absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-full bg-black/75 border border-[#d4af37]/40 text-[10px] font-semibold text-[#f3e5ab] z-10"></span>
+          </div>
+          <div id="modalMediaThumbs" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
         </div>
+
+        <!-- CỘT THÔNG TIN & CHỌN PHÂN LOẠI -->
+        <div class="flex flex-col space-y-3">
+          <h3 id="modalProdName" class="text-base sm:text-xl font-bold text-white leading-snug"></h3>
+          <p id="modalProdPrice" class="text-2xl sm:text-3xl font-extrabold text-[#f3e5ab] tracking-tight"></p>
+          <div>
+            <span id="modalProdStock" class="inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300"></span>
+          </div>
+          <p id="modalProdDesc" class="text-xs sm:text-sm text-gray-200 leading-relaxed whitespace-pre-line"></p>
+          <div id="modalVariantSelectors" class="space-y-3.5 pt-1"></div>
+          <div id="modalExtLinkBox" class="hidden pt-1"></div>
+        </div>
+      </div>
+
+      <!-- THANH HÀNH ĐỘNG ĐÁY (HOTLINE + THÊM VÀO GIỎ HÀNG) -->
+      <div class="px-4 sm:px-5 py-3 border-t border-[#d4af37]/25 bg-[#111115] flex items-center gap-2.5 shrink-0">
+        <a id="modalHotlineBtn" href="tel:0888022996" title="Gọi tư vấn nhanh" class="w-12 h-11 sm:h-12 rounded-xl border border-[#d4af37]/45 bg-[#18150d] hover:bg-[#d4af37] hover:text-black text-[#f3e5ab] flex items-center justify-center shrink-0 transition">
+          <i data-lucide="phone-call" class="w-5 h-5"></i>
+        </a>
+        <button id="modalAddCartBtn" type="button" class="flex-1 h-11 sm:h-12 gold-btn rounded-xl text-xs sm:text-sm uppercase tracking-wider flex items-center justify-center gap-2">
+          <i data-lucide="shopping-cart" class="w-4 h-4 sm:w-5 sm:h-5"></i> <span>Thêm Vào Giỏ Hàng</span>
+        </button>
       </div>
     </div>
   </div>
@@ -536,9 +683,9 @@
     const API_URL = 'https://script.google.com/macros/s/AKfycbwu_qs_KAY9oqpkxae1jVGrPwuuUZ5kLstfBo8dwHFF_hKg5aG-vVWenAa_ESMUNc0/exec';
     const isApiEnabled = () => Boolean(API_URL && API_URL.startsWith('https://script.google.com/'));
 
-    async function apiRequest(url, options) {
+    async function apiRequest(url, options, timeoutMs = 25000) {
       const controller = new AbortController();
-      const timeoutId = setTimeout(() => controller.abort(), 25000);
+      const timeoutId = setTimeout(() => controller.abort(), timeoutMs);
       try {
         const res = await fetch(url, Object.assign({ redirect: 'follow', signal: controller.signal }, options || {}));
         const text = await res.text();
@@ -570,13 +717,13 @@
       });
     }
 
-    function apiPost(action, body) {
+    function apiPost(action, body, timeoutMs) {
       // Dùng text/plain để tránh lỗi CORS preflight (OPTIONS) trên Google Apps Script.
       return apiRequest(API_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
         body: JSON.stringify(Object.assign({ action: action }, body || {}))
-      });
+      }, timeoutMs || 25000);
     }
 
     let appState = {
@@ -597,6 +744,11 @@
     } catch (e) {}
 
     let activeProductForModal = null;
+    let modalMediaItems = [];
+    let modalMediaIndex = 0;
+    let modalSelectedVariants = {};
+    let adminProductImages = [];
+    let syncParsedProducts = [];
     let toastTimer = null;
 
     /* ==================== TIỆN ÍCH AN TOÀN ==================== */
@@ -1222,41 +1374,206 @@
       refreshIcons();
     }
 
+    /* ==================== GALLERY 1:1, VIDEO EMBED & CHỌN PHÂN LOẠI DẠNG NÚT ==================== */
+
+    function parseVideoSource(rawUrl) {
+      const url = safeHttpUrl(rawUrl);
+      if (!url) return null;
+
+      // YouTube (watch, youtu.be, shorts, embed)
+      const ytMatch = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/i);
+      if (ytMatch) {
+        return { type: 'iframe', platform: 'YouTube', embedUrl: 'https://www.youtube.com/embed/' + ytMatch[1] + '?rel=0', openUrl: url };
+      }
+
+      // Google Drive (file/d/<ID>/view or preview or uc?id=<ID>)
+      const driveMatch = url.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([a-zA-Z0-9_-]{15,})/i);
+      if (driveMatch) {
+        return { type: 'iframe', platform: 'Google Drive', embedUrl: 'https://drive.google.com/file/d/' + driveMatch[1] + '/preview', openUrl: url };
+      }
+
+      // TikTok video có ID đầy đủ
+      const ttMatch = url.match(/tiktok\.com\/@[^/]+\/video\/(\d{10,})/i);
+      if (ttMatch) {
+        return { type: 'iframe', platform: 'TikTok', embedUrl: 'https://www.tiktok.com/embed/v2/' + ttMatch[1], openUrl: url };
+      }
+
+      // Video file trực tiếp (.mp4, .webm, .mov)
+      if (/\.(mp4|webm|mov)(\?.*)?$/i.test(url)) {
+        return { type: 'video', platform: 'Video', embedUrl: url, openUrl: url };
+      }
+
+      // Link Shopee / Facebook / TikTok rút gọn: không cho nhúng trực tiếp -> hiện thẻ mở tab mới đẹp mắt
+      let platform = 'Liên kết ngoài';
+      if (/shopee\.|shp\.ee/i.test(url)) platform = 'Shopee';
+      else if (/tiktok\./i.test(url)) platform = 'TikTok';
+      else if (/facebook\.|fb\.(watch|com|me)/i.test(url)) platform = 'Facebook';
+      return { type: 'external', platform: platform, embedUrl: '', openUrl: url };
+    }
+
+    function getProductImagesList(p) {
+      const list = [];
+      if (p && Array.isArray(p.images)) {
+        p.images.forEach(u => {
+          const s = safeImageUrl(u);
+          if (u && s && s !== FALLBACK_IMG && list.indexOf(s) === -1 && list.length < 5) list.push(s);
+        });
+      }
+      if (!list.length && p && p.image) {
+        list.push(safeImageUrl(p.image));
+      }
+      if (!list.length) list.push(FALLBACK_IMG);
+      return list;
+    }
+
+    function renderModalMediaStage() {
+      const stage = document.getElementById('modalMediaStage');
+      const prevBtn = document.getElementById('modalMediaPrev');
+      const nextBtn = document.getElementById('modalMediaNext');
+      const counter = document.getElementById('modalMediaCounter');
+      const thumbs = document.getElementById('modalMediaThumbs');
+
+      if (!modalMediaItems.length) {
+        stage.innerHTML = `<img src="${FALLBACK_IMG}" alt="" class="w-full h-full object-cover" />`;
+        return;
+      }
+
+      const item = modalMediaItems[modalMediaIndex] || modalMediaItems[0];
+      if (item.kind === 'image') {
+        stage.innerHTML = `<img src="${escapeHtml(item.url)}" alt="${escapeHtml(activeProductForModal ? activeProductForModal.name : '')}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover" />`;
+      } else {
+        const vid = item.parsed;
+        if (vid.type === 'video') {
+          stage.innerHTML = `<video src="${escapeHtml(vid.embedUrl)}" controls playsinline class="w-full h-full object-contain bg-black"></video>`;
+        } else if (vid.type === 'iframe') {
+          stage.innerHTML = `<div class="relative w-full h-full bg-black">
+            <iframe src="${escapeHtml(vid.embedUrl)}" title="Video sản phẩm" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen class="w-full h-full border-0"></iframe>
+            <a href="${escapeHtml(vid.openUrl)}" target="_blank" rel="noopener noreferrer" class="absolute top-2.5 right-2.5 px-2.5 py-1 rounded-full bg-black/75 border border-[#d4af37]/50 text-[10px] font-semibold text-[#f3e5ab] hover:bg-[#d4af37] hover:text-black transition">Mở gốc</a>
+          </div>`;
+        } else {
+          stage.innerHTML = `<div class="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-b from-[#16130b] to-[#08080a] space-y-3">
+            <div class="w-16 h-16 rounded-full border-2 border-[#d4af37]/60 bg-[#1d180c] flex items-center justify-center text-[#f3e5ab]">
+              <i data-lucide="play" class="w-7 h-7 ml-0.5"></i>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-[#f3e5ab]">Video trên ${escapeHtml(vid.platform)}</p>
+              <p class="text-xs text-gray-400 mt-1">Bấm nút bên dưới để xem video trực tiếp trên ${escapeHtml(vid.platform)}.</p>
+            </div>
+            <a href="${escapeHtml(vid.openUrl)}" target="_blank" rel="noopener noreferrer" class="gold-btn px-5 py-2.5 rounded-full text-xs uppercase tracking-wider inline-flex items-center gap-1.5">
+              <i data-lucide="external-link" class="w-3.5 h-3.5"></i> Xem Video Ngay
+            </a>
+          </div>`;
+        }
+      }
+
+      const multi = modalMediaItems.length > 1;
+      prevBtn.classList.toggle('hidden', !multi);
+      nextBtn.classList.toggle('hidden', !multi);
+      counter.classList.toggle('hidden', !multi);
+      counter.textContent = (item.kind === 'video' ? 'Video · ' : '') + (modalMediaIndex + 1) + '/' + modalMediaItems.length;
+
+      thumbs.innerHTML = multi ? modalMediaItems.map((m, idx) => {
+        const active = idx === modalMediaIndex ? 'active' : '';
+        if (m.kind === 'video') {
+          return `<button type="button" data-thumb-idx="${idx}" title="Xem video" class="gallery-thumb ${active} relative w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden bg-[#19150c] shrink-0 flex flex-col items-center justify-center text-[#f3e5ab]">
+            <i data-lucide="play-circle" class="w-5 h-5"></i>
+            <span class="text-[9px] font-bold mt-0.5 uppercase">Video</span>
+          </button>`;
+        }
+        return `<button type="button" data-thumb-idx="${idx}" class="gallery-thumb ${active} w-14 h-14 sm:w-16 sm:h-16 rounded-lg overflow-hidden bg-[#09090b] shrink-0">
+          <img src="${escapeHtml(m.url)}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover" />
+        </button>`;
+      }).join('') : '';
+
+      thumbs.querySelectorAll('[data-thumb-idx]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          modalMediaIndex = Number(btn.dataset.thumbIdx);
+          renderModalMediaStage();
+        });
+      });
+      refreshIcons();
+    }
+
+    function stepModalMedia(delta) {
+      if (modalMediaItems.length <= 1) return;
+      modalMediaIndex = (modalMediaIndex + delta + modalMediaItems.length) % modalMediaItems.length;
+      renderModalMediaStage();
+    }
+
     function openProductModal(id) {
       const p = appState.products.find(item => String(item.id) === String(id));
       if (!p) return;
       activeProductForModal = p;
+      modalSelectedVariants = {};
       const outOfStock = Number(p.stock || 0) <= 0;
 
       document.getElementById('modalProdCat').textContent = p.category + (p.classification ? ' • ' + p.classification : '');
-      const modalImg = document.getElementById('modalProdImg');
-      modalImg.src = safeImageUrl(p.image);
-      modalImg.alt = p.name;
-      modalImg.onerror = () => { modalImg.onerror = null; modalImg.src = FALLBACK_IMG; };
-
       document.getElementById('modalProdName').textContent = p.name;
       document.getElementById('modalProdPrice').textContent = formatVND(p.price);
       document.getElementById('modalProdDesc').textContent = p.description || 'Linh kiện chính hãng.';
-      const stockEl = document.getElementById('modalProdStock');
-      stockEl.textContent = outOfStock ? 'Tình trạng: Tạm hết hàng' : ('Tình trạng: Còn hàng (' + p.stock + ')');
-      stockEl.className = 'text-[11px] sm:text-xs mb-3 ' + (outOfStock ? 'text-red-400 font-semibold' : 'text-gray-400');
 
-      const selectorBox = document.getElementById('modalVariantSelectors');
-      const attributes = Array.isArray(p.attributes) ? p.attributes : [];
-      selectorBox.innerHTML = attributes.map((attribute, index) => {
-        const options = getAttributeOptions(attribute);
-        if (!options.length) return '';
-        return `<div>
-          <label for="variantSelect${index}" class="block text-[11px] sm:text-xs text-gray-300 font-semibold mb-1.5">${escapeHtml(attribute.name)} <span class="text-red-400">*</span></label>
-          <select id="variantSelect${index}" data-variant-name="${escapeHtml(attribute.name)}" required class="w-full bg-[#09090b] border border-[#d4af37]/40 rounded-lg px-3 py-2.5 text-xs sm:text-sm text-white outline-none focus:border-[#d4af37]">
-            <option value="">-- Chọn ${escapeHtml(attribute.name)} --</option>
-            ${options.map(option => `<option value="${escapeHtml(option)}">${escapeHtml(option)}</option>`).join('')}
-          </select>
-        </div>`;
-      }).join('');
-      if (selectorBox.innerHTML.trim() && !outOfStock) {
-        selectorBox.insertAdjacentHTML('afterbegin', '<p class="text-[10px] sm:text-xs text-[#f3e5ab] mb-1">Vui lòng chọn đầy đủ phân loại trước khi thêm vào giỏ hàng.</p>');
+      const stockEl = document.getElementById('modalProdStock');
+      if (outOfStock) {
+        stockEl.textContent = 'Tình trạng: Tạm hết hàng';
+        stockEl.className = 'inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold border border-red-500/70 bg-red-500/15 text-red-300';
+      } else {
+        stockEl.textContent = 'Tình trạng: Còn hàng (' + p.stock + ')';
+        stockEl.className = 'inline-flex items-center px-3 py-1 rounded-full text-[11px] sm:text-xs font-semibold border border-emerald-500/70 bg-emerald-500/15 text-emerald-300';
       }
+
+      // Chuẩn bị media gallery (tối đa 5 ảnh + 1 video)
+      modalMediaItems = getProductImagesList(p).map(url => ({ kind: 'image', url }));
+      const parsedVideo = p.videoUrl ? parseVideoSource(p.videoUrl) : null;
+      if (parsedVideo) modalMediaItems.push({ kind: 'video', parsed: parsedVideo });
+      modalMediaIndex = 0;
+      renderModalMediaStage();
+
+      // Hiển thị đầy đủ các phân loại dạng nút bấm (chip nổi viền vàng gold khi chọn)
+      const selectorBox = document.getElementById('modalVariantSelectors');
+      const attributes = (Array.isArray(p.attributes) ? p.attributes : []).filter(attr => getAttributeOptions(attr).length > 0);
+      if (attributes.length) {
+        const helper = outOfStock ? '' : '<p class="text-xs font-semibold text-[#f3e5ab]">Chạm chọn đầy đủ phân loại trước khi thêm vào giỏ.</p>';
+        selectorBox.innerHTML = helper + attributes.map((attribute, attrIdx) => {
+          const options = getAttributeOptions(attribute);
+          return `<div class="space-y-2">
+            <p class="text-xs sm:text-sm font-bold text-white">${escapeHtml(attribute.name)} <span class="text-red-400">*</span></p>
+            <div class="flex flex-wrap gap-2" data-variant-group="${escapeHtml(attribute.name)}">
+              ${options.map(opt => `<button type="button" data-attr-idx="${attrIdx}" data-attr-name="${escapeHtml(attribute.name)}" data-attr-val="${escapeHtml(opt)}" class="variant-chip">${escapeHtml(opt)}</button>`).join('')}
+            </div>
+          </div>`;
+        }).join('');
+
+        selectorBox.querySelectorAll('.variant-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const name = btn.dataset.attrName;
+            const val = btn.dataset.attrVal;
+            modalSelectedVariants[name] = val;
+            btn.parentElement.querySelectorAll('.variant-chip').forEach(sib => sib.classList.remove('active'));
+            btn.classList.add('active');
+          });
+        });
+      } else {
+        selectorBox.innerHTML = '';
+      }
+
+      // Link sản phẩm Shopee / TikTok (nếu có)
+      const extBox = document.getElementById('modalExtLinkBox');
+      const extUrl = safeHttpUrl(p.externalUrl);
+      if (extUrl) {
+        let label = 'Xem sản phẩm gốc';
+        let plat = 'website';
+        if (/shopee\.|shp\.ee/i.test(extUrl)) { label = 'Xem trên Shopee'; plat = 'shopee'; }
+        else if (/tiktok\./i.test(extUrl)) { label = 'Xem trên TikTok Shop'; plat = 'tiktok'; }
+        extBox.innerHTML = `<a href="${escapeHtml(extUrl)}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl border border-[#d4af37]/40 bg-[#14120c] hover:border-[#d4af37] text-xs font-semibold text-[#f3e5ab] transition">${getPlatformSvg(plat)}<span>${escapeHtml(label)}</span><i data-lucide="external-link" class="w-3.5 h-3.5"></i></a>`;
+        extBox.classList.remove('hidden');
+      } else {
+        extBox.innerHTML = '';
+        extBox.classList.add('hidden');
+      }
+
+      // Hotline button đồng bộ số điện thoại cấu hình
+      const hotline = appState.config.hotline || '0888 022 996';
+      document.getElementById('modalHotlineBtn').href = 'tel:' + hotline.replace(/[^\d+]/g, '');
 
       const addBtn = document.getElementById('modalAddCartBtn');
       addBtn.disabled = outOfStock;
@@ -1274,15 +1591,15 @@
         showToast('Sản phẩm hiện đã hết hàng.', 'warning');
         return;
       }
+      const attributes = (Array.isArray(product.attributes) ? product.attributes : []).filter(attr => getAttributeOptions(attr).length > 0);
       const selectedAttributes = {};
-      const selectors = Array.from(document.querySelectorAll('#modalVariantSelectors select[data-variant-name]'));
-      for (const select of selectors) {
-        if (!select.value) {
-          select.focus();
-          showToast('Vui lòng chọn ' + select.dataset.variantName + ' cho sản phẩm', 'warning');
+      for (const attr of attributes) {
+        const chosen = modalSelectedVariants[attr.name];
+        if (!chosen) {
+          showToast('Vui lòng chạm chọn "' + attr.name + '" cho sản phẩm.', 'warning');
           return;
         }
-        selectedAttributes[select.dataset.variantName] = select.value;
+        selectedAttributes[attr.name] = chosen;
       }
       const added = addToCart(product.id, selectedAttributes);
       if (added) {
@@ -1293,6 +1610,10 @@
 
     function closeProductModal() {
       document.getElementById('productModal').style.display = 'none';
+      // Dừng phát video ngay khi đóng popup
+      document.getElementById('modalMediaStage').innerHTML = '';
+      modalMediaItems = [];
+      modalSelectedVariants = {};
       activeProductForModal = null;
     }
 
@@ -1615,6 +1936,8 @@
       updatePreviewImg('cfgBannerUrl', 'bannerImgPreview');
 
       renderSocialLinksEditor(parseSocialLinks(cfg.socialLinks));
+      renderAdminProductImagesEditor();
+      updateProdVideoStatus();
     }
 
     /* ==================== QUẢN LÝ NÚT KẾT NỐI (AUTO-FIX & THỬ LINK) ==================== */
@@ -1807,6 +2130,449 @@
       return list;
     }
 
+    /* ==================== QUẢN LÝ 5 ẢNH / 1 VIDEO LƯU GOOGLE DRIVE ==================== */
+
+    function renderAdminProductImagesEditor() {
+      const box = document.getElementById('prodImagesEditor');
+      if (!box) return;
+      if (!adminProductImages.length) {
+        box.innerHTML = '<div class="col-span-3 sm:col-span-5 text-center py-5 text-[11px] text-gray-500 border border-dashed border-gray-700 rounded-xl">Chưa có ảnh nào. Bấm "Tải ảnh lên Drive" hoặc dán link ảnh (tối đa 5 ảnh).</div>';
+        return;
+      }
+      box.innerHTML = adminProductImages.map((url, idx) => `
+        <div class="relative rounded-xl overflow-hidden border border-[#d4af37]/30 bg-[#111115] group">
+          <div class="aspect-square w-full bg-[#070709]">
+            <img src="${escapeHtml(safeImageUrl(url))}" alt="Ảnh ${idx + 1}" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" class="w-full h-full object-cover" />
+          </div>
+          ${idx === 0 ? '<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-[#d4af37] text-black text-[9px] font-bold">Ảnh chính</span>' : `<button type="button" data-img-main="${idx}" class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded bg-black/75 border border-[#d4af37]/50 text-[#f3e5ab] text-[9px] font-semibold">Đặt chính</button>`}
+          <button type="button" data-img-del="${idx}" title="Xóa ảnh" class="absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-red-600/85 hover:bg-red-500 text-white text-xs font-bold flex items-center justify-center">×</button>
+        </div>
+      `).join('');
+
+      box.querySelectorAll('[data-img-del]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          adminProductImages.splice(Number(btn.dataset.imgDel), 1);
+          renderAdminProductImagesEditor();
+        });
+      });
+      box.querySelectorAll('[data-img-main]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const i = Number(btn.dataset.imgMain);
+          const picked = adminProductImages.splice(i, 1)[0];
+          adminProductImages.unshift(picked);
+          renderAdminProductImagesEditor();
+        });
+      });
+    }
+
+    function addProductImageUrl() {
+      const input = document.getElementById('prodImageUrlAdd');
+      const raw = input.value.trim();
+      if (!raw) return;
+      if (adminProductImages.length >= 5) {
+        showToast('Chỉ được tối đa 5 ảnh cho mỗi sản phẩm.', 'warning');
+        return;
+      }
+      const normalized = normalizeSocialUrl('website', raw);
+      if (!normalized.valid || !safeHttpUrl(normalized.url)) {
+        showToast('Link ảnh chưa hợp lệ. Vui lòng dán link https://...', 'error');
+        return;
+      }
+      adminProductImages.push(normalized.url);
+      input.value = '';
+      renderAdminProductImagesEditor();
+      showToast('Đã thêm link ảnh (' + adminProductImages.length + '/5)');
+    }
+
+    function compressImageForDrive(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          const img = new Image();
+          img.onload = () => {
+            const maxDim = 1200;
+            const ratio = Math.min(1, maxDim / Math.max(img.width, img.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(img.width * ratio));
+            canvas.height = Math.max(1, Math.round(img.height * ratio));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', 0.84));
+          };
+          img.onerror = () => reject(new Error('Không đọc được ảnh ' + file.name));
+          img.src = e.target.result;
+        };
+        reader.onerror = () => reject(new Error('Lỗi đọc tệp ' + file.name));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function readFileAsDataUrl(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = (e) => resolve(e.target.result);
+        reader.onerror = () => reject(new Error('Lỗi đọc tệp ' + file.name));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handleUploadProductImages(inputEl) {
+      const files = Array.from(inputEl.files || []);
+      inputEl.value = '';
+      if (!files.length) return;
+      if (!isApiEnabled()) {
+        showToast('Chưa cấu hình API máy chủ để tải ảnh lên Drive.', 'warning');
+        return;
+      }
+      const remaining = 5 - adminProductImages.length;
+      if (remaining <= 0) {
+        showToast('Sản phẩm đã đủ 5 ảnh. Hãy xóa bớt trước khi tải thêm.', 'warning');
+        return;
+      }
+      const batch = files.slice(0, remaining);
+      if (files.length > remaining) {
+        showToast('Chỉ tải ' + remaining + ' ảnh đầu tiên (tối đa 5 ảnh/sản phẩm).', 'warning');
+      }
+
+      const progressEl = document.getElementById('prodDriveProgress');
+      progressEl.classList.remove('hidden');
+      setLoading(true);
+      let successCount = 0;
+
+      try {
+        for (let i = 0; i < batch.length; i++) {
+          const file = batch[i];
+          progressEl.textContent = 'Đang nén & tải ảnh ' + (i + 1) + '/' + batch.length + ' lên Google Drive...';
+          const dataUrl = await compressImageForDrive(file);
+          const uploaded = await apiPost('uploadMediaToDrive', {
+            token: appState.adminToken,
+            media: { kind: 'image', mimeType: 'image/jpeg', fileName: file.name, base64: dataUrl }
+          }, 90000);
+          if (uploaded && uploaded.url) {
+            adminProductImages.push(uploaded.url);
+            successCount += 1;
+            renderAdminProductImagesEditor();
+          }
+        }
+        showToast('Đã tải ' + successCount + ' ảnh lên Google Drive thành công!');
+      } catch (err) {
+        handleServerError(err, 'Không thể tải ảnh lên Google Drive.');
+      } finally {
+        setLoading(false);
+        progressEl.textContent = '';
+        progressEl.classList.add('hidden');
+      }
+    }
+
+    async function handleUploadProductVideo(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      inputEl.value = '';
+      if (!file) return;
+      if (!isApiEnabled()) {
+        showToast('Chưa cấu hình API máy chủ để tải video lên Drive.', 'warning');
+        return;
+      }
+      const allowed = ['video/mp4', 'video/webm', 'video/quicktime'];
+      if (allowed.indexOf(file.type) === -1) {
+        showToast('Vui lòng chọn video định dạng MP4, WebM hoặc MOV.', 'error');
+        return;
+      }
+      if (file.size > 20 * 1024 * 1024) {
+        showToast('Video vượt quá 20MB. Hãy nén nhẹ hoặc dán link video (YouTube/TikTok/Google Drive).', 'error');
+        return;
+      }
+
+      const statusEl = document.getElementById('prodVideoStatus');
+      statusEl.className = 'text-[10.5px] text-[#f3e5ab] font-medium';
+      statusEl.textContent = 'Đang tải video (' + (file.size / 1024 / 1024).toFixed(1) + ' MB) lên Google Drive, vui lòng đợi...';
+      setLoading(true);
+      try {
+        const dataUrl = await readFileAsDataUrl(file);
+        const uploaded = await apiPost('uploadMediaToDrive', {
+          token: appState.adminToken,
+          media: { kind: 'video', mimeType: file.type, fileName: file.name, base64: dataUrl }
+        }, 180000);
+        if (uploaded && uploaded.url) {
+          document.getElementById('prodVideoUrl').value = uploaded.url;
+          updateProdVideoStatus();
+          showToast('Đã tải video lên Google Drive thành công!');
+        }
+      } catch (err) {
+        handleServerError(err, 'Không thể tải video lên Google Drive.');
+        updateProdVideoStatus();
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    function updateProdVideoStatus() {
+      const raw = document.getElementById('prodVideoUrl').value.trim();
+      const statusEl = document.getElementById('prodVideoStatus');
+      if (!raw) {
+        statusEl.className = 'text-[10.5px] text-gray-500';
+        statusEl.textContent = 'Chưa gắn video cho sản phẩm này.';
+        return;
+      }
+      const norm = normalizeSocialUrl('website', raw);
+      const parsed = norm.valid ? parseVideoSource(norm.url) : null;
+      if (!parsed) {
+        statusEl.className = 'text-[10.5px] text-red-400 font-medium';
+        statusEl.textContent = '⚠ Link video chưa hợp lệ.';
+        return;
+      }
+      statusEl.className = 'text-[10.5px] text-emerald-400';
+      if (parsed.type === 'external') {
+        statusEl.textContent = '✓ Nhận diện link ' + parsed.platform + ' (sẽ hiện nút mở xem video trực tiếp trên sàn).';
+      } else {
+        statusEl.textContent = '✓ Nhận diện video ' + parsed.platform + ' (phát trực tiếp ngay trong trang thông tin sản phẩm!).';
+      }
+    }
+
+    function testProdVideoUrl() {
+      const raw = document.getElementById('prodVideoUrl').value.trim();
+      if (!raw) { showToast('Chưa có link video để thử.', 'warning'); return; }
+      const norm = normalizeSocialUrl('website', raw);
+      if (!norm.valid || !safeHttpUrl(norm.url)) { showToast('Link video chưa hợp lệ.', 'error'); return; }
+      document.getElementById('prodVideoUrl').value = norm.url;
+      updateProdVideoStatus();
+      window.open(norm.url, '_blank', 'noopener,noreferrer');
+    }
+
+    function clearProdVideoUrl() {
+      document.getElementById('prodVideoUrl').value = '';
+      updateProdVideoStatus();
+    }
+
+    /* ==================== ĐỒNG BỘ SẢN PHẨM TỪ CSV / TSV (SHOPEE / TIKTOK) ==================== */
+
+    function downloadSyncSampleCsv() {
+      const csv = [
+        'TenSanPham,DanhMuc,PhanLoai,GiaBan,TonKho,MoTa,HinhAnh,VideoUrl,ThuocTinh,LinkSanTM',
+        '"Màn hình iPhone 15 Pro Max Zin","Màn hình","Zin bóc máy",3650000,10,"Màn OLED 120Hz TrueTone","https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=600&q=80","","Màu sắc: Đen, Trắng | Loại: Zin đẹp, Zin ép kính","https://shopee.vn/"',
+        '"Pin iPhone 14 Pro Max Dung Lượng Cao","Pin","Hàng mới",650000,25,"Cell pin mới 0 lần sạc","https://images.unsplash.com/photo-1609091839311-d5365f9ff1c5?auto=format&fit=crop&w=600&q=80","","",""'
+      ].join('\r\n');
+      const blob = new Blob(['\uFEFF' + csv], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'mau_dong_bo_san_pham_taozin.csv';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      showToast('Đã tải file mẫu CSV!');
+    }
+
+    function parseDelimitedText(text, delimiter) {
+      const rows = [];
+      let row = [];
+      let cell = '';
+      let inQuotes = false;
+      const s = String(text || '').replace(/^\uFEFF/, '');
+      for (let i = 0; i < s.length; i++) {
+        const ch = s[i];
+        const nxt = s[i + 1];
+        if (inQuotes) {
+          if (ch === '"' && nxt === '"') { cell += '"'; i++; }
+          else if (ch === '"') { inQuotes = false; }
+          else { cell += ch; }
+        } else {
+          if (ch === '"') { inQuotes = true; }
+          else if (ch === delimiter) { row.push(cell.trim()); cell = ''; }
+          else if (ch === '\r' && nxt === '\n') { row.push(cell.trim()); rows.push(row); row = []; cell = ''; i++; }
+          else if (ch === '\n' || ch === '\r') { row.push(cell.trim()); rows.push(row); row = []; cell = ''; }
+          else { cell += ch; }
+        }
+      }
+      if (cell.length || row.length) {
+        row.push(cell.trim());
+        rows.push(row);
+      }
+      return rows.filter(r => r.some(c => c !== ''));
+    }
+
+    function parseAttributesFromString(raw) {
+      const s = String(raw || '').trim();
+      if (!s) return [];
+      return s.split('|').map(part => {
+        const idx = part.indexOf(':');
+        if (idx === -1) return null;
+        const name = part.slice(0, idx).trim();
+        const values = part.slice(idx + 1).split(',').map(v => v.trim()).filter(Boolean).join(', ');
+        return (name && values) ? { name, values } : null;
+      }).filter(Boolean);
+    }
+
+    function parseSyncCsvString(rawText) {
+      const sampleLine = String(rawText || '').replace(/^\uFEFF/, '').split(/\r?\n/)[0] || '';
+      const delim = sampleLine.indexOf('\t') >= 0 ? '\t' : (sampleLine.split(';').length > sampleLine.split(',').length ? ';' : ',');
+      const rows = parseDelimitedText(rawText, delim);
+      if (rows.length < 2) {
+        showToast('File hoặc dữ liệu cần có ít nhất 1 dòng tiêu đề và 1 dòng sản phẩm.', 'warning');
+        return;
+      }
+
+      const normHeader = (h) => String(h || '').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').trim();
+      const headers = rows[0].map(normHeader);
+
+      const findCols = (patterns) => {
+        const idxs = [];
+        headers.forEach((h, i) => {
+          if (patterns.some(p => h === p || h.indexOf(p) >= 0)) idxs.push(i);
+        });
+        return idxs;
+      };
+
+      const nameCol = findCols(['tensanpham', 'ten san pham', 'product name', 'ps_product_name', 'ten', 'title', 'name'])[0];
+      const catCol = findCols(['danhmuc', 'danh muc', 'category', 'nganh hang'])[0];
+      const classCol = findCols(['phanloai', 'phan loai hang', 'classification', 'loai hang'])[0];
+      const priceCol = findCols(['giaban', 'gia ban', 'ps_price', 'price', 'gia'])[0];
+      const stockCol = findCols(['tonkho', 'ton kho', 'stock', 'quantity', 'so luong', 'kho'])[0];
+      const descCol = findCols(['mota', 'mo ta', 'ps_product_description', 'description'])[0];
+      const imgCols = findCols(['danhsachanh', 'hinhanh', 'hinh anh', 'anh bia', 'cover image', 'ps_item_cover_image', 'image', 'anh']);
+      const vidCol = findCols(['videourl', 'link video', 'video'])[0];
+      const attrCol = findCols(['thuoctinh', 'thuoc tinh', 'phanloai chi tiet', 'attributes', 'bien the'])[0];
+      const extCol = findCols(['linksantm', 'link san', 'product url', 'shopee', 'tiktok', 'link'])[0];
+
+      if (nameCol === undefined) {
+        showToast('Không tìm thấy cột Tên sản phẩm. Hãy kiểm tra dòng tiêu đề hoặc dùng File mẫu CSV.', 'error');
+        return;
+      }
+
+      const parsed = [];
+      for (let i = 1; i < Math.min(rows.length, 101); i++) {
+        const r = rows[i];
+        const name = String(r[nameCol] || '').trim();
+        if (!name) continue;
+
+        const priceRaw = priceCol !== undefined ? String(r[priceCol] || '').replace(/[^\d]/g, '') : '0';
+        const stockRaw = stockCol !== undefined ? String(r[stockCol] || '').replace(/[^\d]/g, '') : '10';
+        const images = [];
+        imgCols.forEach(cIdx => {
+          const val = String(r[cIdx] || '').trim();
+          if (!val) return;
+          if (val.startsWith('[')) {
+            try { JSON.parse(val).forEach(u => images.push(String(u).trim())); } catch (e) {}
+          } else {
+            val.split(/[;|\n]+/).forEach(part => {
+              const t = part.trim();
+              if (t) images.push(t);
+            });
+          }
+        });
+        const cleanImgs = images.map(u => {
+          const n = normalizeSocialUrl('website', u);
+          return n.valid && safeHttpUrl(n.url) ? n.url : '';
+        }).filter(Boolean).slice(0, 5);
+
+        const rawVid = vidCol !== undefined ? String(r[vidCol] || '').trim() : '';
+        const normVid = rawVid ? normalizeSocialUrl('website', rawVid) : { valid: true, url: '' };
+        const rawExt = extCol !== undefined ? String(r[extCol] || '').trim() : '';
+        const normExt = rawExt ? normalizeSocialUrl('website', rawExt) : { valid: true, url: '' };
+
+        parsed.push({
+          selected: true,
+          name,
+          category: catCol !== undefined && r[catCol] ? String(r[catCol]).trim() : 'Linh kiện khác',
+          classification: classCol !== undefined ? String(r[classCol] || '').trim() : '',
+          price: Number(priceRaw) || 0,
+          stock: Math.max(0, Number(stockRaw) || 0),
+          description: descCol !== undefined ? String(r[descCol] || '').trim() : '',
+          images: cleanImgs.length ? cleanImgs : [FALLBACK_IMG],
+          videoUrl: normVid.valid ? normVid.url : '',
+          attributes: attrCol !== undefined ? parseAttributesFromString(r[attrCol]) : [],
+          externalUrl: normExt.valid ? normExt.url : ''
+        });
+      }
+
+      if (!parsed.length) {
+        showToast('Không đọc được sản phẩm nào hợp lệ từ dữ liệu.', 'warning');
+        return;
+      }
+
+      syncParsedProducts = parsed;
+      renderSyncPreviewTable();
+      showToast('Đã đọc ' + parsed.length + ' sản phẩm! Hãy tích chọn rồi bấm "Đồng Bộ Đã Chọn".');
+    }
+
+    function handleSyncFileUpload(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      inputEl.value = '';
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => parseSyncCsvString(e.target.result);
+      reader.onerror = () => showToast('Không đọc được tệp CSV.', 'error');
+      reader.readAsText(file, 'UTF-8');
+    }
+
+    function parseSyncTextarea() {
+      const raw = document.getElementById('syncRawPaste').value;
+      if (!raw.trim()) {
+        showToast('Hãy dán dữ liệu sản phẩm vào ô trước khi đọc.', 'warning');
+        return;
+      }
+      parseSyncCsvString(raw);
+    }
+
+    function updateSyncSelectedCount() {
+      const count = syncParsedProducts.filter(p => p.selected).length;
+      document.getElementById('syncSelectedCount').textContent = 'Đã chọn: ' + count + ' / ' + syncParsedProducts.length;
+    }
+
+    function setSyncSelectAll(flag) {
+      syncParsedProducts.forEach(p => { p.selected = Boolean(flag); });
+      renderSyncPreviewTable();
+    }
+
+    function renderSyncPreviewTable() {
+      const panel = document.getElementById('syncPreviewPanel');
+      const tbody = document.getElementById('syncPreviewTable');
+      panel.classList.remove('hidden');
+
+      tbody.innerHTML = syncParsedProducts.map((p, idx) => `
+        <tr class="hover:bg-white/[0.02]">
+          <td class="p-2.5 text-center"><input type="checkbox" data-sync-idx="${idx}" ${p.selected ? 'checked' : ''} class="w-4 h-4 accent-[#d4af37] cursor-pointer" /></td>
+          <td class="p-2.5"><img src="${escapeHtml(safeImageUrl(p.images[0]))}" alt="" onerror="this.onerror=null;this.src='${FALLBACK_IMG}'" class="w-10 h-10 rounded object-cover bg-[#09090b]" /></td>
+          <td class="p-2.5 font-semibold text-white">${escapeHtml(p.name)}${p.attributes.length ? `<div class="text-[10px] text-gray-400 mt-0.5">${escapeHtml(p.attributes.map(a => a.name + ': ' + a.values).join(' · '))}</div>` : ''}</td>
+          <td class="p-2.5 text-gray-300 whitespace-nowrap">${escapeHtml(p.category)}</td>
+          <td class="p-2.5 text-[#f3e5ab] font-bold whitespace-nowrap">${formatVND(p.price)}</td>
+          <td class="p-2.5 text-gray-300">${p.stock}</td>
+          <td class="p-2.5 text-[10px] text-gray-400 whitespace-nowrap">${p.images.length} ảnh${p.videoUrl ? ' · 1 video' : ''}${p.externalUrl ? ' · Có link sàn' : ''}</td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('input[data-sync-idx]').forEach(cb => {
+        cb.addEventListener('change', () => {
+          syncParsedProducts[Number(cb.dataset.syncIdx)].selected = cb.checked;
+          updateSyncSelectedCount();
+        });
+      });
+      updateSyncSelectedCount();
+      refreshIcons();
+    }
+
+    function executeSyncImport() {
+      const selected = syncParsedProducts.filter(p => p.selected);
+      if (!selected.length) {
+        showToast('Bạn chưa tích chọn sản phẩm nào để đồng bộ.', 'warning');
+        return;
+      }
+      if (!isApiEnabled()) {
+        showToast('Chưa cấu hình API máy chủ.', 'warning');
+        return;
+      }
+      const mode = document.getElementById('syncModeSelect').value;
+      setLoading(true);
+      apiPost('importProductsBatch', { token: appState.adminToken, items: selected, mode }, 60000)
+        .then((res) => {
+          setLoading(false);
+          if (res && Array.isArray(res.products)) applyData(res);
+          const sum = (res && res.summary) || { added: 0, updated: 0, skipped: 0 };
+          showToast('Đồng bộ xong! Thêm mới: ' + sum.added + ' · Cập nhật: ' + sum.updated + (sum.skipped ? ' · Bỏ qua: ' + sum.skipped : ''));
+        })
+        .catch((err) => handleServerError(err, 'Lỗi đồng bộ sản phẩm'));
+    }
+
     /* ==================== CRUD SẢN PHẨM, DANH MỤC, ĐƠN HÀNG, CẤU HÌNH ==================== */
 
     function addProductAttributeRow(name = '', values = '') {
@@ -1857,8 +2623,11 @@
       document.getElementById('productAttributesList').innerHTML = '';
       (Array.isArray(p.attributes) ? p.attributes : []).forEach(a => addProductAttributeRow(a.name, a.values));
       document.getElementById('prodPrice').value = p.price;
-      document.getElementById('prodImage').value = p.image;
-      updatePreviewImg('prodImage', 'prodImgPreview');
+      adminProductImages = getProductImagesList(p).filter(u => u && u !== FALLBACK_IMG).slice(0, 5);
+      renderAdminProductImagesEditor();
+      document.getElementById('prodVideoUrl').value = p.videoUrl || '';
+      updateProdVideoStatus();
+      document.getElementById('prodExternalUrl').value = p.externalUrl || '';
       document.getElementById('prodStock').value = p.stock;
       document.getElementById('prodDesc').value = p.description || '';
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -1872,10 +2641,14 @@
       document.getElementById('prodClassification').value = '';
       document.getElementById('productAttributesList').innerHTML = '';
       document.getElementById('prodPrice').value = '';
-      document.getElementById('prodImage').value = '';
+      adminProductImages = [];
+      renderAdminProductImagesEditor();
+      document.getElementById('prodImageUrlAdd').value = '';
+      document.getElementById('prodVideoUrl').value = '';
+      updateProdVideoStatus();
+      document.getElementById('prodExternalUrl').value = '';
       document.getElementById('prodStock').value = '10';
       document.getElementById('prodDesc').value = '';
-      updatePreviewImg('prodImage', 'prodImgPreview');
     }
 
     function handleSaveProduct(e) {
@@ -1884,6 +2657,31 @@
         showToast('Chưa cấu hình API máy chủ để lưu dữ liệu.', 'warning');
         return;
       }
+      if (!adminProductImages.length) {
+        const pendingUrl = document.getElementById('prodImageUrlAdd').value.trim();
+        if (pendingUrl) {
+          addProductImageUrl();
+        }
+      }
+      if (!adminProductImages.length) {
+        showToast('Vui lòng tải lên hoặc thêm ít nhất 1 ảnh sản phẩm.', 'warning');
+        return;
+      }
+      const rawVid = document.getElementById('prodVideoUrl').value.trim();
+      const normVid = rawVid ? normalizeSocialUrl('website', rawVid) : { valid: true, url: '' };
+      if (!normVid.valid) {
+        showToast('Link video sản phẩm chưa hợp lệ.', 'error');
+        document.getElementById('prodVideoUrl').focus();
+        return;
+      }
+      const rawExt = document.getElementById('prodExternalUrl').value.trim();
+      const normExt = rawExt ? normalizeSocialUrl('website', rawExt) : { valid: true, url: '' };
+      if (!normExt.valid) {
+        showToast('Link sản phẩm Shopee/TikTok chưa hợp lệ.', 'error');
+        document.getElementById('prodExternalUrl').focus();
+        return;
+      }
+
       const prod = {
         id: document.getElementById('editProdId').value,
         name: document.getElementById('prodName').value.trim(),
@@ -1891,7 +2689,10 @@
         classification: document.getElementById('prodClassification').value.trim(),
         attributes: readProductAttributes(),
         price: document.getElementById('prodPrice').value,
-        image: document.getElementById('prodImage').value.trim(),
+        image: adminProductImages[0],
+        images: adminProductImages.slice(0, 5),
+        videoUrl: normVid.url,
+        externalUrl: normExt.url,
         stock: document.getElementById('prodStock').value,
         description: document.getElementById('prodDesc').value.trim()
       };
